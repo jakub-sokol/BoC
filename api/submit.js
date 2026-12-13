@@ -66,6 +66,7 @@ const FORMS = {
       ['Organization', 'organization'],
       ['Job title', 'jobTitle'],
       ['Ticket type', 'ticketType'],
+      ['Discount code', 'discountCode'],
       ['Needs invoice', 'needInvoice'],
       ['Billing name', 'billingName'],
       ['Company ID', 'companyId'],
