@@ -987,16 +987,19 @@ h1 { font-size:64px !important; } h2 { font-size:34px !important; } h3 { font-si
 
 
   /* Media partner lockup */
-  .cover .cover-mediapartner { position:absolute; right:16mm; bottom:25mm; display:flex; flex-direction:column; align-items:flex-end; gap:2mm; z-index:3; }
-  .cover .cover-mediapartner .mp-cap { font-family:'DM Sans',sans-serif; font-size:6.5pt; letter-spacing:0.18em; text-transform:uppercase; color:var(--white70); }
-  .cover .cover-mediapartner .mp-box { background:#FFFDF7; border-radius:2.5mm; padding:3mm 5mm; display:inline-flex; text-decoration:none; }
-  .cover .cover-mediapartner .mp-box img { height:15mm; width:auto; display:block; }
   .partners-section { margin-bottom:8mm; }
-  .partners-section .partners-head { font-family:'DM Sans',sans-serif; font-size:9pt; letter-spacing:0.16em; text-transform:uppercase; color:var(--yellow); margin-bottom:4mm; }
-  .partners-section .partner-row { display:flex; align-items:center; gap:7mm; }
-  .partners-section .partner-label { font-family:'DM Sans',sans-serif; font-size:8.5pt; letter-spacing:0.14em; text-transform:uppercase; color:var(--white70); }
-  .partners-section .partner-logo { background:#FFFDF7; border-radius:2.5mm; padding:3.5mm 6mm; display:inline-flex; text-decoration:none; }
-  .partners-section .partner-logo img { height:14mm; width:auto; display:block; }
+  .partners-section .partners-head { font-family:'DM Sans',sans-serif; font-size:9pt; letter-spacing:0.16em; text-transform:uppercase; color:var(--yellow); margin-bottom:5mm; }
+  .partners-cats { display:flex; flex-wrap:wrap; gap:10mm 14mm; align-items:flex-start; }
+  .partner-cat { display:flex; flex-direction:column; }
+  .partner-cat .cat-label { font-family:'DM Sans',sans-serif; font-size:8.5pt; letter-spacing:0.14em; text-transform:uppercase; color:var(--white70); margin-bottom:3mm; }
+  .partner-cat .cat-logos { display:flex; flex-wrap:wrap; gap:4mm; }
+  .partner-logo { background:#FFFDF7; border-radius:2.5mm; height:24mm; padding:0 7mm; display:flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none; }
+  .partner-logo img { display:block; width:auto; }
+  .partner-logo img.logo-ius { height:9mm; }
+  .partner-logo img.logo-iberian { height:15mm; }
+  /* future tiers: .logo-lg (Conference Partners) larger, .logo-md medium */
+  .partner-logo img.logo-lg { height:19mm; }
+  .partner-logo img.logo-md { height:13mm; }
 </style>
 </head>
 <body>
