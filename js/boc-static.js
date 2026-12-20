@@ -500,6 +500,44 @@
   window.bocSubmitForm = submitForm;
   window.bocHandleSubmit = handleSubmit;
 
+  // Sitewide dismissible announcement bar, shown above the header on every
+  // page that loads this script. Self-removes after the promo period, and a
+  // dismissal (stored in localStorage) sticks across the whole site.
+  var ANNOUNCE_DISMISS_KEY = 'boc_announce_xmas25_dismissed';
+  var ANNOUNCE_EXPIRES = new Date('2027-01-01T00:00:00Z').getTime();
+  function buildAnnouncementBar() {
+    if (Date.now() >= ANNOUNCE_EXPIRES) return;
+    var dismissed;
+    try { dismissed = window.localStorage.getItem(ANNOUNCE_DISMISS_KEY); } catch (e) { dismissed = null; }
+    if (dismissed) return;
+    if (document.getElementById('boc-announce')) return;
+
+    var bar = document.createElement('div');
+    bar.className = 'boc-announce';
+    bar.id = 'boc-announce';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Announcement');
+
+    var text = document.createElement('p');
+    text.className = 'boc-announce-text';
+    text.innerHTML = 'Merry Christmas from Business of Connections! \uD83C\uDF84 Planning your 2027 conference calendar? Join us in Porto and save 10% on all tickets with code <strong>CHRISTMAS10</strong> until 31 December. <a href="/boca27-register">Register now &rarr;</a>';
+    bar.appendChild(text);
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'boc-announce-close';
+    closeBtn.setAttribute('aria-label', 'Dismiss announcement');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.addEventListener('click', function () {
+      bar.remove();
+      try { window.localStorage.setItem(ANNOUNCE_DISMISS_KEY, '1'); } catch (e) { /* ignore */ }
+    });
+    bar.appendChild(closeBtn);
+
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  ready(buildAnnouncementBar);
   ready(buildMenu);
   ready(enhanceEventsDropdown);
   ready(buildContactBand);

@@ -160,6 +160,51 @@
   .b27-reg-page-link { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--black-70); text-decoration: none; margin-top: 10px; }
   .b27-reg-page-link:hover { color: var(--black); text-decoration: underline; }
 
+  /* ---- Section navigation (sticky sidebar / jump dropdown) ---- */
+  html { scroll-behavior: smooth; }
+  #boc27-focus, #boc27-partners, #boc27-speakers, #boc27-programme, #boc27-rates, #boc27-venue { scroll-margin-top: 90px; }
+  .b27-sidenav {
+    position: fixed; left: 28px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 15px; z-index: 60;
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease;
+  }
+  .b27-sidenav.show { opacity: 1; visibility: visible; pointer-events: auto; }
+  .b27-sidenav-link {
+    position: relative; font-family: var(--sans); font-size: 13px; font-weight: 600;
+    color: var(--black-70); text-decoration: none; letter-spacing: -0.01em;
+    padding-left: 14px; transition: color 0.2s ease;
+  }
+  .b27-sidenav-link::before {
+    content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 3px; height: 0; background: var(--yellow); border-radius: 2px; transition: height 0.2s ease;
+  }
+  .b27-sidenav-link:hover { color: var(--pine); }
+  .b27-sidenav-link.active { color: var(--pine); font-weight: 700; }
+  .b27-sidenav-link.active::before { height: 16px; }
+  .b27-sidenav-register {
+    margin-top: 6px; font-family: var(--sans); font-size: 12.5px; font-weight: 700;
+    color: var(--white); background: var(--pine); padding: 9px 16px; border-radius: 100px;
+    text-decoration: none; text-align: center; white-space: nowrap; transition: opacity 0.2s ease;
+  }
+  .b27-sidenav-register:hover { opacity: 0.85; }
+  @media (max-width: 1180px) { .b27-sidenav { display: none; } }
+
+  .b27-jumpnav {
+    display: none; position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    z-index: 60; background: var(--white); border: 1px solid rgba(0,0,0,0.12); border-radius: 100px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease;
+  }
+  .b27-jumpnav.show { opacity: 1; visibility: visible; pointer-events: auto; }
+  .b27-jumpnav select {
+    font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--pine);
+    border: 0; background: transparent; padding: 12px 18px; border-radius: 100px; cursor: pointer;
+  }
+  @media (max-width: 1180px) { .b27-jumpnav { display: block; } }
+
+  /* ---- Register CTA band (between sections) ---- */
+  .b27-cta-band { padding-top: 0; padding-bottom: 0; margin: 2.5rem 0; }
+
   /* ---- Hero ---- */
   .b27-hero { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .b27-hero-h {
@@ -622,6 +667,29 @@
 
 <main>
 
+  <!-- Section navigation: slim sticky sidebar (desktop) / jump dropdown (tablet & mobile).
+       Both appear only once the visitor scrolls past the hero. -->
+  <nav class="b27-sidenav" id="b27-sidenav" aria-label="Section navigation">
+    <a class="b27-sidenav-link" href="#boc27-focus">Overview</a>
+    <a class="b27-sidenav-link" href="#boc27-partners">Partners</a>
+    <a class="b27-sidenav-link" href="#boc27-speakers">Speakers</a>
+    <a class="b27-sidenav-link" href="#boc27-programme">Programme</a>
+    <a class="b27-sidenav-link" href="#boc27-rates">Tickets</a>
+    <a class="b27-sidenav-link" href="#boc27-venue">Venue</a>
+    <a class="b27-sidenav-register" href="./boca27-register">Register <span aria-hidden="true">&rarr;</span></a>
+  </nav>
+  <div class="b27-jumpnav" id="b27-jumpnav">
+    <select id="b27-jumpnav-select" aria-label="Jump to section">
+      <option value="" selected>Jump to section&hellip;</option>
+      <option value="#boc27-focus">Overview</option>
+      <option value="#boc27-partners">Partners</option>
+      <option value="#boc27-speakers">Speakers</option>
+      <option value="#boc27-programme">Programme</option>
+      <option value="#boc27-rates">Tickets</option>
+      <option value="#boc27-venue">Venue</option>
+    </select>
+  </div>
+
   <!-- Hero -->
   <section class="b27-section b27-hero" id="hero">
     <p class="b27-eyebrow"><time datetime="2027-02-19">February 19, 2027</time> &nbsp;•&nbsp; Porto, Portugal</p>
@@ -638,6 +706,7 @@
   <div class="b27-hero-scene" aria-hidden="true">
     <img src="boca27/porto-hero.svg" alt="" loading="lazy">
   </div>
+
 
   <!-- About -->
   <section class="b27-section b27-focus" id="boc27-focus">
@@ -689,6 +758,55 @@
         <p>What makes a collective action investable</p>
       </div>
     </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="b27-section b27-partners" id="boc27-partners">
+    <div class="b27-partners-grid">
+      <!-- Conference Partners would go here first, once the category has its first logo. -->
+      <div class="b27-partners-group">
+        <p class="b27-partners-label">Community Partner</p>
+        <div class="b27-partners-row">
+          <a class="b27-partners-logo" href="https://www.iusomnibus.eu/" target="_blank" rel="noopener noreferrer" aria-label="Ius Omnibus">
+            <img src="boca27/speakers-boca27/Ius%20Omnibus.svg" alt="Ius Omnibus" loading="lazy">
+          </a>
+        </div>
+      </div>
+      <div class="b27-partners-group">
+        <p class="b27-partners-label">Media Partner</p>
+        <div class="b27-partners-row">
+          <a class="b27-partners-logo" href="https://iberianlawyer.com/" target="_blank" rel="noopener noreferrer" aria-label="Iberian Lawyer">
+            <img src="logos/Iberian-Lawyer.jpg" alt="Iberian Lawyer" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmed Speakers -->
+  <section class="b27-section" id="boc27-speakers">
+    <p class="b27-eyebrow">Speakers</p>
+    <h2 class="b27-h2">Confirmed speakers</h2>
+    <p class="b27-sub">More speakers to be announced soon.</p>
+    <div class="b27-spkgrid" data-speakers></div>
+  </section>
+
+  <!-- Register CTA (after Speakers) -->
+  <section class="b27-section b27-cta-band">
+    <a class="b27-btn b27-btn--pine" href="#boc27-rates" data-scroll-rates>Register for the conference</a>
+  </section>
+
+  <!-- Programme -->
+  <section class="b27-section" id="boc27-programme">
+    <p class="b27-eyebrow">Programme</p>
+    <h2 class="b27-h2">Programme</h2>
+    <div class="b27-prog" data-program></div>
+    <p class="b27-prog-footnote">Programme and speaker line-up are subject to change.</p>
+  </section>
+
+  <!-- Register CTA (after Programme) -->
+  <section class="b27-section b27-cta-band">
+    <a class="b27-btn b27-btn--pine" href="#boc27-rates" data-scroll-rates>View tickets and register</a>
   </section>
 
   <!-- Registration band -->
@@ -764,22 +882,6 @@
     <p class="b27-sub" style="margin-top:24px; font-size:13px;">Prices exclude VAT (21%). Register using the form above, or <a href="./boca27-register">on a separate page</a>. You can also contact Maria at <a href="mailto:maria@businessofconnections.com">maria@businessofconnections.com</a>. An invoice will be issued upon registration.<br>The refund policy is available <a href="./boca27-refund-policy">here</a>.</p>
   </section>
 
-  <!-- Programme -->
-  <section class="b27-section" id="boc27-programme">
-    <p class="b27-eyebrow">Programme</p>
-    <h2 class="b27-h2">Programme</h2>
-    <div class="b27-prog" data-program></div>
-    <p class="b27-prog-footnote">Programme and speaker line-up are subject to change.</p>
-  </section>
-
-  <!-- Confirmed Speakers -->
-  <section class="b27-section" id="boc27-speakers">
-    <p class="b27-eyebrow">Speakers</p>
-    <h2 class="b27-h2">Confirmed speakers</h2>
-    <p class="b27-sub">More speakers to be announced soon.</p>
-    <div class="b27-spkgrid" data-speakers></div>
-  </section>
-
   <!-- Venue -->
   <section class="b27-section" id="boc27-venue">
     <p class="b27-eyebrow">Conference location</p>
@@ -807,29 +909,6 @@
       <figure><img class="b27-venue-img" src="boca27/wow1.webp" alt="World of Wine cultural district in Vila Nova de Gaia, Porto" loading="lazy"></figure>
       <figure><img class="b27-venue-img" src="boca27/wow2.webp" alt="World of Wine venue terraces overlooking the Douro River" loading="lazy"></figure>
       <figure><img class="b27-venue-img" src="boca27/wow3.webp" alt="Views from World of Wine across to Porto&rsquo;s Ribeira" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <!-- Partners -->
-  <section class="b27-section b27-partners" id="boc27-partners">
-    <div class="b27-partners-grid">
-      <!-- Conference Partners would go here first, once the category has its first logo. -->
-      <div class="b27-partners-group">
-        <p class="b27-partners-label">Community Partner</p>
-        <div class="b27-partners-row">
-          <a class="b27-partners-logo" href="https://www.iusomnibus.eu/" target="_blank" rel="noopener noreferrer" aria-label="Ius Omnibus">
-            <img src="boca27/speakers-boca27/Ius%20Omnibus.svg" alt="Ius Omnibus" loading="lazy">
-          </a>
-        </div>
-      </div>
-      <div class="b27-partners-group">
-        <p class="b27-partners-label">Media Partner</p>
-        <div class="b27-partners-row">
-          <a class="b27-partners-logo" href="https://iberianlawyer.com/" target="_blank" rel="noopener noreferrer" aria-label="Iberian Lawyer">
-            <img src="logos/Iberian-Lawyer.jpg" alt="Iberian Lawyer" loading="lazy">
-          </a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1623,6 +1702,56 @@
   function init() { renderProgram(); renderSpeakers(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+</script>
+<script>
+/* Section navigation — show sidebar/dropdown past the hero, track active section. */
+(function () {
+  "use strict";
+  var sidenav = document.getElementById('b27-sidenav');
+  var jumpnav = document.getElementById('b27-jumpnav');
+  var jumpSelect = document.getElementById('b27-jumpnav-select');
+  var hero = document.getElementById('hero');
+  if (!sidenav && !jumpnav) return;
+
+  function setVisible(show) {
+    if (sidenav) sidenav.classList.toggle('show', show);
+    if (jumpnav) jumpnav.classList.toggle('show', show);
+  }
+
+  if (hero && 'IntersectionObserver' in window) {
+    var heroObserver = new IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    }, { threshold: 0 });
+    heroObserver.observe(hero);
+  }
+
+  if (sidenav && 'IntersectionObserver' in window) {
+    var ids = ['boc27-focus', 'boc27-partners', 'boc27-speakers', 'boc27-programme', 'boc27-rates', 'boc27-venue'];
+    var links = Array.prototype.slice.call(sidenav.querySelectorAll('.b27-sidenav-link'));
+    var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var activeObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var link = sidenav.querySelector('.b27-sidenav-link[href="#' + entry.target.id + '"]');
+        if (!link) return;
+        links.forEach(function (l) { l.classList.remove('active'); });
+        link.classList.add('active');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    sections.forEach(function (s) { activeObserver.observe(s); });
+  }
+
+  if (jumpSelect) {
+    jumpSelect.addEventListener('change', function () {
+      var hash = jumpSelect.value;
+      jumpSelect.value = '';
+      if (!hash) return;
+      var target = document.querySelector(hash);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 })();
 </script>
 <script src="js/boc-static.js?v=20260905" defer></script>
