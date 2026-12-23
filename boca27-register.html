@@ -89,6 +89,12 @@
   .reg-form textarea { min-height: 84px; resize: vertical; }
   .reg-form input:focus, .reg-form select:focus, .reg-form textarea:focus { outline: none; border-color: var(--pine); }
 
+  /* Ticket price + discount code feedback */
+  .reg-price-line { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--black); }
+  .reg-discount-msg { margin: 2px 0 0; font-size: 13px; font-weight: 500; line-height: 1.5; }
+  .reg-discount-msg.ok { color: #1a7a33; }
+  .reg-discount-msg.bad { color: #b3261e; }
+
   /* Invoice fieldset */
   #reg-invoice { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
   .reg-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--black-70); cursor: pointer; }
@@ -163,7 +169,7 @@
     <!-- Info card -->
     <aside class="reg-info">
       <p class="reg-info-name">Business of Class Actions 2027</p>
-      <p class="reg-info-date">February 19, 2027 &nbsp;·&nbsp; Porto</p>
+      <p class="reg-info-date">19 February 2027 &nbsp;·&nbsp; Porto, Portugal</p>
       <div class="reg-info-divider"></div>
       <p class="reg-info-label">What's included</p>
       <ul class="reg-info-includes">
@@ -204,7 +210,7 @@
 
         <div class="reg-field-row">
           <label class="reg-field">
-            <span>Organization</span>
+            <span>Organisation</span>
             <input type="text" name="organization" autocomplete="organization" required>
           </label>
           <label class="reg-field">
@@ -217,17 +223,19 @@
           <span>Ticket type</span>
           <select name="ticketType" id="reg-ticket-select" required>
             <option value="" disabled selected>Select a ticket type…</option>
-            <option value="Standard">Standard</option>
-            <option value="Academia">Academia</option>
-            <option value="Students &amp; PhD candidates">Students &amp; PhD candidates</option>
-            <option value="In-house Counsel">In-house Counsel</option>
-            <option value="Judges, Regulators &amp; Public Authorities">Judges, Regulators &amp; Public Authorities</option>
+            <option value="Standard" data-price="450">Standard — €450</option>
+            <option value="Academia" data-price="250">Academia — €250</option>
+            <option value="Students &amp; PhD candidates" data-price="150">Students &amp; PhD candidates — €150</option>
+            <option value="In-house Counsel" data-price="110">In-house Counsel — €110</option>
+            <option value="Judges, Regulators &amp; Public Authorities" data-price="0">Judges, Regulators &amp; Public Authorities — Free</option>
           </select>
+          <p class="reg-price-line" id="reg-price-line" hidden></p>
         </label>
 
         <label class="reg-field">
-          <span>Discount code (optional)</span>
-          <input type="text" name="discountCode">
+          <span>Discount code <span class="opt">(optional)</span></span>
+          <input type="text" name="discountCode" id="reg-discount-input" autocomplete="off">
+          <p class="reg-discount-msg" id="reg-discount-msg" hidden></p>
         </label>
 
         <fieldset id="reg-invoice">
@@ -261,12 +269,12 @@
 
         <label class="reg-check">
           <input type="checkbox" name="participantList">
-          <span>I agree to have my name, job title and organisation included in the participant list shared with other conference attendees.</span>
+          <span>I agree to have my name, job title and organisation included in the participant list shared with other conference attendees. <span class="opt">(optional)</span></span>
         </label>
 
         <p class="reg-terms">By registering you accept our <a href="./terms-and-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a> and confirm the details above are correct. An invoice will be issued upon registration.</p>
 
-        <button class="reg-btn" type="submit">Complete registration</button>
+        <button class="reg-btn" type="submit">Submit registration</button>
       </form>
 
       <div id="reg-success">
@@ -274,7 +282,7 @@
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4 4 10-10.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <h2>You're registered</h2>
-        <p>Thank you — we've received your registration for Business of Class Actions 2027. We'll confirm your place and send an invoice to your email shortly.</p>
+        <p>Thank you — your place at Business of Class Actions 2027 has been reserved. An invoice will be sent to your email shortly.</p>
         <a class="back-link" href="./boca27">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 7H2M6 3L2 7l4 4"/></svg>
           Back to conference page
@@ -313,12 +321,61 @@
   var success   = document.getElementById('reg-success');
 
   /* Pre-select ticket from ?ticket= param */
+  var sel = document.getElementById('reg-ticket-select');
   var ticket = new URLSearchParams(window.location.search).get('ticket');
   if (ticket) {
-    var sel = document.getElementById('reg-ticket-select');
     var opt = sel.querySelector('option[value="' + ticket.replace(/"/g, '\\"') + '"]');
     if (opt) sel.value = ticket;
   }
+
+  /* Ticket price + discount code feedback (client-side, informational only) */
+  var DISCOUNTS = { BOCA20: 20, CHRISTMAS10: 10 };
+  var priceLine = document.getElementById('reg-price-line');
+  var discountInput = document.getElementById('reg-discount-input');
+  var discountMsg = document.getElementById('reg-discount-msg');
+
+  function selectedPrice() {
+    var opt = sel.selectedOptions[0];
+    if (!opt || !opt.value) return null;
+    var p = opt.getAttribute('data-price');
+    return p === null ? null : Number(p);
+  }
+
+  function updatePriceLine() {
+    var price = selectedPrice();
+    if (price === null) { priceLine.hidden = true; priceLine.textContent = ''; }
+    else { priceLine.hidden = false; priceLine.textContent = price === 0 ? 'Price: Free (by application)' : 'Price: €' + price; }
+  }
+
+  function updateDiscountMsg() {
+    var code = (discountInput.value || '').trim().toUpperCase();
+    discountMsg.className = 'reg-discount-msg';
+    if (!code) { discountMsg.hidden = true; discountMsg.textContent = ''; return; }
+
+    var pct = DISCOUNTS[code];
+    if (!pct) {
+      discountMsg.hidden = false;
+      discountMsg.classList.add('bad');
+      discountMsg.textContent = '✕ This code is invalid or has expired.';
+      return;
+    }
+
+    var price = selectedPrice();
+    discountMsg.hidden = false;
+    discountMsg.classList.add('ok');
+    if (price === null) {
+      discountMsg.textContent = '✓ ' + code + ' applied: ' + pct + '% off. Select a ticket type to see your price.';
+    } else if (price === 0) {
+      discountMsg.textContent = '✓ ' + code + ' applied — this ticket type is already complimentary.';
+    } else {
+      discountMsg.textContent = '✓ ' + code + ' applied: ' + pct + '% off. Your ticket price: €' + Math.round(price * (1 - pct / 100)) + '.';
+    }
+  }
+
+  sel.addEventListener('change', function () { updatePriceLine(); updateDiscountMsg(); });
+  discountInput.addEventListener('input', updateDiscountMsg);
+  updatePriceLine();
+  updateDiscountMsg();
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
