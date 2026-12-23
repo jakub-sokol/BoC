@@ -390,6 +390,7 @@
   .b27-partners-logo {
     display: flex; align-items: center; justify-content: center;
     width: 168px; height: 64px; text-decoration: none; transition: opacity 0.2s ease;
+    border: 0; background: none; padding: 0; font: inherit; cursor: pointer;
   }
   .b27-partners-logo:hover { opacity: 0.75; }
   .b27-partners-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; object-fit: contain; }
@@ -651,6 +652,22 @@
   #b27-spk-modal-close { position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; background:var(--linen); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--black); transition:background 0.15s; }
   #b27-spk-modal-close:hover { background:rgba(0,0,0,0.1); }
   @media (prefers-reduced-motion:reduce) { #b27-spk-modal-card { animation:none; } }
+
+  /* ---- Partner bio modal ---- */
+  #b27-partner-bio-modal { display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; background:rgba(0,0,0,0.45); padding:20px; }
+  #b27-partner-bio-modal.open { display:flex; }
+  #b27-partner-bio-modal-card { background:var(--white); border-radius:16px; max-width:480px; width:100%; padding:36px 36px 32px; box-shadow:0 24px 64px rgba(0,0,0,0.18); position:relative; font-family:var(--sans); animation:bocSlideUp 0.25s cubic-bezier(.22,.68,0,1.2) both; max-height:88vh; overflow-y:auto; }
+  #b27-partner-bio-modal-logo-wrap { width:100%; height:64px; display:flex; align-items:center; justify-content:flex-start; margin-bottom:20px; }
+  #b27-partner-bio-modal-logo { max-width:220px; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; }
+  #b27-partner-bio-modal-label { font-family:var(--sans); font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--pine); margin:0 0 6px; }
+  #b27-partner-bio-modal-name { font-family:var(--serif); font-weight:550; font-variation-settings:"wght" 550; font-size:22px; letter-spacing:-0.02em; color:var(--black); margin:0 0 16px; line-height:1.2; }
+  #b27-partner-bio-modal-desc { font-size:14px; line-height:1.7; color:var(--black-70); margin:0 0 22px; }
+  #b27-partner-bio-modal-link { display:inline-flex; align-items:center; gap:6px; font-family:var(--sans); font-size:14px; font-weight:700; color:var(--white); background:var(--pine); padding:10px 18px; border-radius:100px; text-decoration:none; transition:opacity 0.2s ease; }
+  #b27-partner-bio-modal-link:hover { opacity:0.85; }
+  .boc-page a#b27-partner-bio-modal-link { color: var(--white); }
+  #b27-partner-bio-modal-close { position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; background:var(--linen); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--black); transition:background 0.15s; }
+  #b27-partner-bio-modal-close:hover { background:rgba(0,0,0,0.1); }
+  @media (prefers-reduced-motion:reduce) { #b27-partner-bio-modal-card { animation:none; } }
 </style>
 </head>
 <body class="boc-page b27-page">
@@ -761,24 +778,31 @@
     </div>
   </section>
 
-  <!-- Partners -->
+  <!-- Partners: click a logo to see the partner's description and site link -->
   <section class="b27-section b27-partners" id="boc27-partners">
     <div class="b27-partners-grid">
-      <!-- Conference Partners would go here first, once the category has its first logo. -->
+      <div class="b27-partners-group">
+        <p class="b27-partners-label">Conference Partner</p>
+        <div class="b27-partners-row">
+          <button type="button" class="b27-partners-logo" data-partner="fti" aria-label="FTI Consulting — view description">
+            <img src="boca27/FTI_Logo_cmyk.jpg" alt="FTI Consulting" loading="lazy">
+          </button>
+        </div>
+      </div>
       <div class="b27-partners-group">
         <p class="b27-partners-label">Community Partner</p>
         <div class="b27-partners-row">
-          <a class="b27-partners-logo" href="https://www.iusomnibus.eu/" target="_blank" rel="noopener noreferrer" aria-label="Ius Omnibus">
+          <button type="button" class="b27-partners-logo" data-partner="ius-omnibus" aria-label="Ius Omnibus — view description">
             <img src="boca27/speakers-boca27/Ius%20Omnibus.svg" alt="Ius Omnibus" loading="lazy">
-          </a>
+          </button>
         </div>
       </div>
       <div class="b27-partners-group">
         <p class="b27-partners-label">Media Partner</p>
         <div class="b27-partners-row">
-          <a class="b27-partners-logo" href="https://iberianlawyer.com/" target="_blank" rel="noopener noreferrer" aria-label="Iberian Lawyer">
+          <button type="button" class="b27-partners-logo" data-partner="iberian-lawyer" aria-label="Iberian Lawyer — view description">
             <img src="logos/Iberian-Lawyer.jpg" alt="Iberian Lawyer" loading="lazy">
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -1251,6 +1275,18 @@
   </div>
 </div>
 
+<!-- Partner bio modal -->
+<div id="b27-partner-bio-modal" role="dialog" aria-modal="true" aria-label="Partner details">
+  <div id="b27-partner-bio-modal-card">
+    <button id="b27-partner-bio-modal-close" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button>
+    <div id="b27-partner-bio-modal-logo-wrap"><img id="b27-partner-bio-modal-logo" src="" alt=""></div>
+    <p id="b27-partner-bio-modal-label"></p>
+    <h2 id="b27-partner-bio-modal-name"></h2>
+    <p id="b27-partner-bio-modal-desc"></p>
+    <a id="b27-partner-bio-modal-link" href="#" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</div>
+
 <script>
 /* Become a partner modal — open/close, tier pre-select, submit. */
 (function () {
@@ -1700,7 +1736,42 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
   }
 
-  function init() { renderProgram(); renderSpeakers(); }
+  /* ---------- Partners bio modal ---------- */
+  var PARTNERS_INFO = {
+    'fti': { label: 'Conference Partner', name: 'FTI Consulting', url: 'https://www.fticonsulting.com/', desc: 'FTI Consulting is an independent global business advisory firm that helps organisations navigate change, manage risk and resolve complex disputes. The firm has extensive experience in competition litigation, class actions and collective proceedings. Its economists, financial experts and data analysts work with claimants and defendants across jurisdictions, providing economic analysis and expert testimony on issues ranging from class certification and causation to the quantification of damages.' },
+    'ius-omnibus': { label: 'Community Partner', name: 'Ius Omnibus', url: 'https://www.iusomnibus.eu/', desc: 'Ius Omnibus is a Portuguese non-profit consumer association and a Qualified Entity under the EU Representative Actions Directive. It brings collective actions and works to strengthen access to justice for consumers in Portugal and across Europe.' },
+    'iberian-lawyer': { label: 'Media Partner', name: 'Iberian Lawyer', url: 'https://iberianlawyer.com/', desc: 'Iberian Lawyer is a legal business publication covering the Spanish and Portuguese legal markets. Through news, analysis, interviews and events, it connects law firms, in-house counsel and other professionals working across Iberia.' }
+  };
+  function openPartnerModal(info, logoSrc) {
+    document.getElementById('b27-partner-bio-modal-label').textContent = info.label;
+    document.getElementById('b27-partner-bio-modal-name').textContent = info.name;
+    document.getElementById('b27-partner-bio-modal-desc').textContent = info.desc;
+    document.getElementById('b27-partner-bio-modal-link').href = info.url;
+    var logo = document.getElementById('b27-partner-bio-modal-logo');
+    logo.src = logoSrc; logo.alt = info.name;
+    document.getElementById('b27-partner-bio-modal').classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closePartnerModal() {
+    document.getElementById('b27-partner-bio-modal').classList.remove('open');
+    document.documentElement.style.overflow = '';
+  }
+  function initPartnerModals() {
+    var modal = document.getElementById('b27-partner-bio-modal');
+    if (!modal) return;
+    document.querySelectorAll('.b27-partners-logo[data-partner]').forEach(function (btn) {
+      var info = PARTNERS_INFO[btn.getAttribute('data-partner')];
+      if (!info) return;
+      var img = btn.querySelector('img');
+      btn.addEventListener('click', function () { openPartnerModal(info, img.getAttribute('src')); });
+    });
+    var closeBtn = document.getElementById('b27-partner-bio-modal-close');
+    if (closeBtn) closeBtn.addEventListener('click', closePartnerModal);
+    modal.addEventListener('click', function (e) { if (e.target.id === 'b27-partner-bio-modal') closePartnerModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePartnerModal(); });
+  }
+
+  function init() { renderProgram(); renderSpeakers(); initPartnerModals(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
